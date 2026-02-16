@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情報の製造業 | Terra Logic.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@100;300;400;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --gold: #c5a059;
+            --vivid-green: #2ecc71;
+            --vivid-red: #e74c3c;
+            --deep-dark: #1A2F23;
+            --bg-black: #050505;
+        }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-black);
+            color: #e5e5e5;
+            margin: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .serif { font-family: 'Noto Serif JP', serif; }
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff 0%, var(--vivid-green) 50%, var(--vivid-red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Tab Transitions */
+        .tab-content { display: none; opacity: 0; transition: opacity 0.5s ease; }
+        .tab-content.active { display: block; opacity: 1; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg-black); }
+        ::-webkit-scrollbar-thumb { background: var(--deep-dark); border-radius: 10px; }
+
+        /* Simple Animations */
+        .fade-in { animation: fadeIn 1s ease forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .data-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .data-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+            border-color: var(--vivid-green);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-6 py-6 md:px-12 flex justify-between items-center mix-blend-difference">
+        <div class="text-xl md:text-2xl font-light tracking-[0.3em] serif uppercase">
+            Terra <span class="text-[#2ecc71]">Logic.</span>
+        </div>
+        <div class="flex space-x-6 md:space-x-12 text-[10px] tracking-[0.4em] uppercase font-bold items-center">
+            <button onclick="switchTab('home')" id="nav-home" class="text-[#2ecc71] hover:text-[#2ecc71] transition-all">Main</button>
+            <button onclick="switchTab('setup')" id="nav-setup" class="flex items-center space-x-2 text-white hover:text-gold transition-all">
+                <i data-lucide="settings" style="width: 14px; height: 14px;"></i>
+                <span class="hidden md:inline">Setup</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Home Tab -->
+    <div id="tab-home" class="tab-content active">
+        <!-- Hero -->
+        <section class="h-screen flex flex-col items-center justify-center relative px-6 bg-[url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center">
+            <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+            <div class="relative z-10 text-center fade-in">
+                <div class="flex justify-center items-center space-x-4 mb-8">
+                    <span class="w-2 h-2 bg-[#2ecc71] rounded-full animate-pulse"></span>
+                    <h2 class="text-[10px] tracking-[1em] uppercase text-gray-400 serif font-bold">Information Manufacturing</h2>
+                    <span class="w-2 h-2 bg-[#e74c3c] rounded-full animate-pulse"></span>
+                </div>
+                <h1 class="text-4xl md:text-8xl font-bold leading-tight mb-10 serif text-gradient">
+                    農業を、<br/><span class="italic font-extralight opacity-80">情報の製造業</span>へ。
+                </h1>
+                <div class="w-24 h-[2px] bg-gradient-to-r from-[#2ecc71] to-[#e74c3c] mx-auto mb-10"></div>
+                <p class="text-xs md:text-sm text-gray-300 font-light leading-relaxed tracking-[0.3em] max-w-2xl mx-auto">
+                    シニアエンジニアの論理とデザイナーの審美眼が交差する。<br/>
+                    大地の微細な信号を解析し、最高級のブランドへと再構築。
+                </p>
+            </div>
+        </section>
+
+        <!-- Live Dashboard -->
+        <section class="py-32 px-6 bg-[#080808]">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center space-x-4 mb-16">
+                    <i data-lucide="activity" class="text-[#2ecc71]"></i>
+                    <h3 class="serif text-xl tracking-widest uppercase text-white">Live Data Dashboard</h3>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="data-card p-8 rounded-xl">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-[9px] tracking-[0.3em] font-bold text-gray-500 uppercase serif">温度</span>
+                            <i data-lucide="thermometer" class="w-4 h-4 text-gray-600"></i>
+                        </div>
+                        <div class="text-2xl md:text-3xl font-light tracking-tighter flex items-baseline text-white">
+                            <span id="data-temp">23.8</span>
+                            <span class="text-xs ml-2 opacity-60 font-bold text-[#2ecc71]">°C</span>
+                        </div>
+                    </div>
+                    <div class="data-card p-8 rounded-xl">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-[9px] tracking-[0.3em] font-bold text-gray-500 uppercase serif">湿度</span>
+                            <i data-lucide="droplets" class="w-4 h-4 text-gray-600"></i>
+                        </div>
+                        <div class="text-2xl md:text-3xl font-light tracking-tighter flex items-baseline text-white">
+                            <span id="data-humidity">64.2</span>
+                            <span class="text-xs ml-2 opacity-60 font-bold text-[#2ecc71]">%</span>
+                        </div>
+                    </div>
+                    <div class="data-card p-8 rounded-xl">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-[9px] tracking-[0.3em] font-bold text-gray-500 uppercase serif">風速</span>
+                            <i data-lucide="wind" class="w-4 h-4 text-gray-600"></i>
+                        </div>
+                        <div class="text-2xl md:text-3xl font-light tracking-tighter flex items-baseline text-white">
+                            <span id="data-wind">2.4</span>
+                            <span class="text-xs ml-2 opacity-60 font-bold text-[#e74c3c]">m/s</span>
+                        </div>
+                    </div>
+                    <div class="data-card p-8 rounded-xl">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-[9px] tracking-[0.3em] font-bold text-gray-500 uppercase serif">日射量</span>
+                            <i data-lucide="sun" class="w-4 h-4 text-gray-600"></i>
+                        </div>
+                        <div class="text-2xl md:text-3xl font-light tracking-tighter flex items-baseline text-white">
+                            <span id="data-solar">852</span>
+                            <span class="text-xs ml-2 opacity-60 font-bold text-[#e74c3c]">W/m²</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products -->
+        <section class="py-32 px-6 bg-white text-black">
+            <div class="max-w-6xl mx-auto text-center">
+                <h3 class="serif text-3xl mb-24 tracking-[0.5em]">THE HARVEST</h3>
+                <div class="grid md:grid-cols-3 gap-12 text-left">
+                    <!-- MIKAN -->
+                    <div class="group">
+                        <div class="aspect-[3/4] overflow-hidden mb-8 rounded-sm shadow-xl bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                        </div>
+                        <h4 class="serif text-xl mb-4 tracking-[0.2em]">MIKAN</h4>
+                        <p class="text-xs text-gray-500 mb-6 tracking-widest leading-loose font-light">極限まで情報最適化された甘みの結晶。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold tracking-widest">¥4,800</span>
+                            <a id="link-mikan" href="#" target="_blank" class="buy-btn text-[10px] font-bold tracking-[0.3em] uppercase border-b-2 border-gray-200 text-gray-300 cursor-not-allowed opacity-50 transition-all">Link Required</a>
+                        </div>
+                    </div>
+                    <!-- HASSAKU -->
+                    <div class="group">
+                        <div class="aspect-[3/4] overflow-hidden mb-8 rounded-sm shadow-xl bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                        </div>
+                        <h4 class="serif text-xl mb-4 tracking-[0.2em]">HASSAKU</h4>
+                        <p class="text-xs text-gray-500 mb-6 tracking-widest leading-loose font-light">酸味と苦味の黄金比をデータで記述。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold tracking-widest">¥5,200</span>
+                            <a id="link-hassaku" href="#" target="_blank" class="buy-btn text-[10px] font-bold tracking-[0.3em] uppercase border-b-2 border-gray-200 text-gray-300 cursor-not-allowed opacity-50 transition-all">Link Required</a>
+                        </div>
+                    </div>
+                    <!-- SHIRANUI -->
+                    <div class="group">
+                        <div class="aspect-[3/4] overflow-hidden mb-8 rounded-sm shadow-xl bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1591206112327-ad16135db8c7?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                        </div>
+                        <h4 class="serif text-xl mb-4 tracking-[0.2em]">SHIRANUI</h4>
+                        <p class="text-xs text-gray-500 mb-6 tracking-widest leading-loose font-light">圧倒的な糖度。最高傑作の論理。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold tracking-widest">¥6,800</span>
+                            <a id="link-shiranui" href="#" target="_blank" class="buy-btn text-[10px] font-bold tracking-[0.3em] uppercase border-b-2 border-gray-200 text-gray-300 cursor-not-allowed opacity-50 transition-all">Link Required</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Setup Tab -->
+    <div id="tab-setup" class="tab-content pt-32 pb-20 px-6">
+        <div class="max-w-2xl mx-auto bg-[#111] p-10 rounded-2xl border border-white/10 shadow-2xl">
+            <div class="flex items-center space-x-4 mb-10">
+                <i data-lucide="terminal" class="text-[#2ecc71]"></i>
+                <h2 class="serif text-2xl tracking-widest italic text-white">Setup / Environment Logic</h2>
+            </div>
+            <div class="space-y-8">
+                <div class="space-y-3">
+                    <label class="text-[10px] tracking-[0.4em] font-bold text-gray-400 uppercase">GEMINI_API_KEY</label>
+                    <input type="password" id="input-gemini" placeholder="AIコンシェルジュ連携用キー" class="w-full bg-white/5 border border-white/10 rounded-lg px-6 py-4 text-xs font-mono focus:outline-none focus:border-[#2ecc71] transition-all text-white">
+                </div>
+                <div class="h-px bg-white/5 my-4"></div>
+                <div class="space-y-3">
+                    <label class="text-[10px] tracking-[0.4em] font-bold text-gray-400 uppercase">STRIPE_LINK_MIKAN</label>
+                    <input type="text" id="input-mikan" placeholder="MIKAN 決済URL" class="w-full bg-white/5 border border-white/10 rounded-lg px-6 py-4 text-xs font-mono focus:outline-none focus:border-[#2ecc71] transition-all text-white">
+                </div>
+                <div class="space-y-3">
+                    <label class="text-[10px] tracking-[0.4em] font-bold text-gray-400 uppercase">STRIPE_LINK_HASSAKU</label>
+                    <input type="text" id="input-hassaku" placeholder="HASSAKU 決済URL" class="w-full bg-white/5 border border-white/10 rounded-lg px-6 py-4 text-xs font-mono focus:outline-none focus:border-[#2ecc71] transition-all text-white">
+                </div>
+                <div class="space-y-3">
+                    <label class="text-[10px] tracking-[0.4em] font-bold text-gray-400 uppercase">STRIPE_LINK_SHIRANUI</label>
+                    <input type="text" id="input-shiranui" placeholder="SHIRANUI 決済URL" class="w-full bg-white/5 border border-white/10 rounded-lg px-6 py-4 text-xs font-mono focus:outline-none focus:border-[#2ecc71] transition-all text-white">
+                </div>
+            </div>
+            <button onclick="saveSetup()" class="mt-10 w-full py-4 bg-white text-black font-bold text-xs tracking-[0.5em] hover:bg-[#2ecc71] hover:text-white transition-all duration-500 rounded-lg">
+                APPLY CONFIGURATION
+            </button>
+        </div>
+    </div>
+
+    <footer class="py-20 text-center border-t border-white/5 opacity-40">
+        <p class="text-[8px] tracking-[0.8em] uppercase">Terra Logic &copy; 2026 Information Manufacturing</p>
+    </footer>
+
+    <script>
+        // --- Core Logic ---
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            
+            // Update Nav Styles
+            document.getElementById('nav-home').style.color = (tabName === 'home') ? '#2ecc71' : 'white';
+            document.getElementById('nav-setup').style.color = (tabName === 'setup') ? '#c5a059' : 'white';
+            
+            window.scrollTo(0, 0);
+        }
+
+        // --- Setup & Storage ---
+        function saveSetup() {
+            const data = {
+                GEMINI_API_KEY: document.getElementById('input-gemini').value,
+                STRIPE_LINK_MIKAN: document.getElementById('input-mikan').value,
+                STRIPE_LINK_HASSAKU: document.getElementById('input-hassaku').value,
+                STRIPE_LINK_SHIRANUI: document.getElementById('input-shiranui').value
+            };
+            localStorage.setItem('terra_logic_setup', JSON.stringify(data));
+            applyLinks(data);
+            switchTab('home');
+        }
+
+        function loadSetup() {
+            const saved = localStorage.getItem('terra_logic_setup');
+            if (saved) {
+                const data = JSON.parse(saved);
+                document.getElementById('input-gemini').value = data.GEMINI_API_KEY || '';
+                document.getElementById('input-mikan').value = data.STRIPE_LINK_MIKAN || '';
+                document.getElementById('input-hassaku').value = data.STRIPE_LINK_HASSAKU || '';
+                document.getElementById('input-shiranui').value = data.STRIPE_LINK_SHIRANUI || '';
+                applyLinks(data);
+            }
+        }
+
+        function applyLinks(data) {
+            updateLink('link-mikan', data.STRIPE_LINK_MIKAN);
+            updateLink('link-hassaku', data.STRIPE_LINK_HASSAKU);
+            updateLink('link-shiranui', data.STRIPE_LINK_SHIRANUI);
+        }
+
+        function updateLink(id, url) {
+            const el = document.getElementById(id);
+            if (url && url.trim() !== '') {
+                el.href = url;
+                el.innerText = 'Buy Now';
+                el.classList.remove('text-gray-300', 'cursor-not-allowed', 'opacity-50', 'border-gray-200');
+                el.classList.add('text-black', 'border-black', 'hover:text-[#2ecc71]', 'hover:border-[#2ecc71]');
+            } else {
+                el.href = '#';
+                el.innerText = 'Link Required';
+                el.classList.add('text-gray-300', 'cursor-not-allowed', 'opacity-50', 'border-gray-200');
+            }
+        }
+
+        // --- Live Dashboard ---
+        function updateDashboard() {
+            const temp = document.getElementById('data-temp');
+            const humidity = document.getElementById('data-humidity');
+            const wind = document.getElementById('data-wind');
+            const solar = document.getElementById('data-solar');
+
+            setInterval(() => {
+                temp.innerText = (parseFloat(temp.innerText) + (Math.random() - 0.5) * 0.2).toFixed(1);
+                humidity.innerText = (parseFloat(humidity.innerText) + (Math.random() - 0.5) * 0.5).toFixed(1);
+                wind.innerText = (parseFloat(wind.innerText) + (Math.random() - 0.5) * 0.1).toFixed(1);
+                solar.innerText = Math.floor(parseInt(solar.innerText) + (Math.random() - 0.5) * 5);
+            }, 5000);
+        }
+
+        // --- Init ---
+        window.onload = function() {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            loadSetup();
+            updateDashboard();
+        };
+    </script>
+</body>
+</html>
+
